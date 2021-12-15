@@ -14,7 +14,7 @@ GET api/v1/featureflags/Evaluate?featureNames={comma-separated list of feature n
 | X-Environment | Name of the environment. Required |  |
 | X-FlightContext | Context information for evaluating the feature flag. Required |  |
 
-### HTTP Response
+## HTTP Response
 Key-Value pair of the feature flag names and the evaluation result
 
 ### Status Codes
@@ -25,7 +25,7 @@ Key-Value pair of the feature flag names and the evaluation result
 | 401 | Unauthorized (Issue with the bearer token) |
 | 500 | Unhandled failure |
 
-### Sample
+## Sample
 #### Request
 GET api/v1/featureflags/Evaluate?featureNames=Demo-1,Demo-2
 
@@ -56,7 +56,7 @@ GET api/v1/featureflags/Evaluate
 | X-Environment | Name of the environment. Required |  |
 | X-FlightContext | Context information for evaluating the feature flag. Required |  |
 
-### HTTP Response
+## HTTP Response
 Key-Value pair of the feature flag names and the evaluation result
 
 ### Status Codes
@@ -67,7 +67,7 @@ Key-Value pair of the feature flag names and the evaluation result
 | 401 | Unauthorized (Issue with the bearer token) |
 | 500 | Unhandled failure |
 
-### Sample
+## Sample
 #### Request
 GET api/v1/featureflags/Evaluate
 
