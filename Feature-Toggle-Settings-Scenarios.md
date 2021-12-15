@@ -111,3 +111,35 @@ X-FlightContext Samples
 |`{ "UserMail": "jarvis@gmail.com" }`| false | The required key `MailAddress` is not present in the context |
 |`{ "MailAddress": "jarvis@gmail.com" }`| false | Email not part of the list |
 
+
+## Scenario 4 - Setting up a draft/disabled feature flag 
+Feature Flag
+```
+{
+    "name": "Scenario-1",
+    "description": "Mail must belong to any of the configured value",
+    "enabled": false,
+    "environment": "dev",
+    "conditions": {
+        "client_filters": [
+            {
+                "name": "UserMail",
+                "parameters": {
+                    "operator": "In",
+                    "value": "tonystark@gmail.com,jarvis@gmail.com,peter.parker@outlook.com",
+                    "isActive": "true",
+                    "stageId": "0",
+                    "stageName": "Ring 1",
+                    "flightContextKey": "UserMail"
+                }
+            }
+        ]
+    }
+}
+```
+
+X-FlightContext Samples
+| Value | Result | Comments |
+| :--- | :--- | :--- |
+|`{ "UserMail": "jarvis@gmail.com" }`| false | Email part of the list but feature flag is disabled |
+|`{ "UserMail": "bruce.wayne@gmail.com" }`| false | Condition won't be evaluated since feature flag is disabled |
