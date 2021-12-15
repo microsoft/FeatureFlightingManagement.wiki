@@ -1,13 +1,13 @@
 In this section we will talk about APIs required for managing Feature Flags
 
+## Permissions
+The AAD Object ID (app context) or User UPN (user context) must be added as Administrator for the tenant in App Configuration.
+
 # Create Flag
 Creates a feature toggle/flag
 
 ## HTTP Request
 POST api/v1/featureflags
-
-### Permissions
-The AAD Object ID (app context) or User UPN (user context) must be added as Administrator for the tenant in App Configuration.
 
 ### Headers
 | Header | Value | More Details |
@@ -94,9 +94,6 @@ Updates an existing feature flag/toggle
 
 ## HTTP Request
 PUT api/v1/featureflags
-
-### Permissions
-The AAD Object ID (app context) or User UPN (user context) must be added as Administrator for the tenant in App Configuration.
 
 ### Headers
 | Header | Value | More Details |
