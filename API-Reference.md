@@ -30,7 +30,7 @@ Key-Value pair of the feature flag names and the evaluation result
 GET api/v1/featureflags/Evaluate?featureNames=Demo-1,Demo-2
 
 Headers:
-- x-application: Demo Tenant
+- x-application: Demo_Tenant
 - x-environment: Dev
 - x-flightcontext: { "UserName": "pratik", "Location": "India" }
 
@@ -39,5 +39,51 @@ Headers:
 {
     "Demo-1": false,
     "Demo-2": true
+}
+```
+
+# Evaluate All Flags API
+Evaluates all the features configured in the given tenant against the given flighting context
+
+## HTTP Request
+GET api/v1/featureflags/Evaluate
+
+### Headers
+| Header | Value | More Details |
+| :--- | :--- | ---: |
+| Authorization | Bearer {token}. Required |  |
+| X-Application | Name of the tenant. Required |  |
+| X-Environment | Name of the environment. Required |  |
+| X-FlightContext | Context information for evaluating the feature flag. Required |  |
+
+### HTTP Response
+Key-Value pair of the feature flag names and the evaluation result
+
+### Status Codes
+| Header | Value |
+| :--- | :--- |
+| 200 | Success |
+| 400 | Error in user input. Verify all the required headers |
+| 401 | Unauthorized (Issue with the bearer token) |
+| 500 | Unhandled failure |
+
+### Sample
+#### Request
+GET api/v1/featureflags/Evaluate
+
+Headers:
+- x-application: Demo_Tenant
+- x-environment: Dev
+- x-flightcontext: { "UserName": "pratik", "Location": "India" }
+
+#### Response
+```
+{
+    "Demo-1": false,
+    "Demo-2": true,
+    "Demo-3": true,
+    "Demo-4": false,
+    "Demo-5": false,
+    "Demo-6": true
 }
 ```
