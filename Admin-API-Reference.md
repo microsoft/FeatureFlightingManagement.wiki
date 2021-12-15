@@ -256,3 +256,20 @@ Headers:
     }
 }
 ```
+
+# Get all Feature Flags
+Gets all the feature flags/toggles for the given tenant
+
+## HTTP Request
+GET api/v1/featureflags
+
+### Headers
+| Header | Value | More Details |
+| :--- | :--- | ---: |
+| Content-Type | application/json |  |
+| Authorization | Bearer {token}. Required |  |
+| X-Application | Name of the tenant. Required |  |
+| X-Environment | Name of the environment. Required |  |
+
+## HTTP Response
+List of Feature Flags
