@@ -1,0 +1,90 @@
+In this section we will talk about APIs required for managing Feature Flags
+
+# Create Flag
+Creates a feature toggle/flag
+
+## HTTP Request
+POST api/v1/featureflags
+
+### Permissions
+The AAD Object ID (app context) or User UPN (user context) must be added as Administrator for the tenant in App Configuration.
+
+### Headers
+| Header | Value | More Details |
+| :--- | :--- | ---: |
+| Content-Type | application/json |  |
+| Authorization | Bearer {token}. Required |  |
+| X-Application | Name of the tenant. Required |  |
+| X-Environment | Name of the environment. Required |  |
+
+### Request Body
+```
+{
+    "name": "Name of the feature flag",
+    "description": "Some description about the feature flag",
+    "enabled": true | false,
+    "environment": "Environment Name",
+    "conditions": {
+        "client_filters": [
+            {
+                "name": "Name of the filter",
+                "parameters": {
+                    "operator": "Operator to be used for evaluating the flight context value and the configured value",
+                    "value": "Configured Value against which evaluation will be done",
+                    "isActive": "true | false",
+                    "stageId": "ID of the stage/ring",
+                    "stageName": "Name of the stage/ring",
+                    "flightContextKey": "Key to be used from the flighting context object for matching against the configured value"
+                }
+            }
+        ]
+    }
+}
+```
+
+## HTTP Response
+201 Status Code
+
+### Status Codes
+| Header | Value |
+| :--- | :--- |
+| 201 | Success |
+| 400 | Error in user input. Verify all the required headers |
+| 401 | Unauthorized (Issue with the bearer token) |
+| 500 | Unhandled failure |
+
+### Sample
+POST api/v1/featureflags
+
+Headers:
+- x-application: Demo_Tenant
+- x-environment: Dev
+
+Body
+```
+{
+    "name": "Demo-PB-Test-004-Refactored-Code",
+    "description": "FunctionalTestingflagDescription",
+    "enabled": true,
+    "label": "FunctionalTesting",
+    "environment": "dev",
+    "conditions": {
+        "client_filters": [
+            {
+                "name": "Country",
+                "parameters": {
+                    "operator": "In",
+                    "value": "India,UK,USA",
+                    "isActive": "true",
+                    "stageId": "0",
+                    "stageName": "stg1",
+                    "flightContextKey": "Country"
+                }
+            }
+        ]
+    }
+}
+```
+
+#### Response
+`201`
