@@ -175,4 +175,84 @@ Body
 ```
 
 #### Response
-`201`
+`200`
+
+# Get Feature Flag
+Gets a feature flag by name
+
+## HTTP Request
+GET api/v1/featureflags/{feature-name}
+
+### Headers
+| Header | Value | More Details |
+| :--- | :--- | ---: |
+| Content-Type | application/json |  |
+| Authorization | Bearer {token}. Required |  |
+| X-Application | Name of the tenant. Required |  |
+| X-Environment | Name of the environment. Required |  |
+
+## HTTP Response
+Feature Flag
+```
+{
+    "name": "Name of the feature flag",
+    "description": "Some description about the feature flag",
+    "enabled": true | false,
+    "environment": "Environment Name",
+    "conditions": {
+        "client_filters": [
+            {
+                "name": "Name of the filter",
+                "parameters": {
+                    "operator": "Operator to be used for evaluating the flight context value and the configured value",
+                    "value": "Configured Value against which evaluation will be done",
+                    "isActive": "true | false",
+                    "stageId": "ID of the stage/ring",
+                    "stageName": "Name of the stage/ring",
+                    "flightContextKey": "Key to be used from the flighting context object for matching against the configured value"
+                }
+            }
+        ]
+    }
+}
+```
+
+### Status Codes
+| Header | Value |
+| :--- | :--- |
+| 200 | Success |
+| 400 | Error in user input. Verify all the required headers and body |
+| 401 | Unauthorized (Issue with the bearer token) |
+| 500 | Unhandled failure |
+
+## Sample
+api/v1/featureflags/Demo-1
+
+Headers:
+- x-application: Demo_Tenant
+- x-environment: Dev
+
+#### Response
+```
+{
+    "name": "Demo-PB-Test-004-Refactored-Code",
+    "description": "FunctionalTestingflagDescription",
+    "enabled": true,
+    "environment": "dev",
+    "conditions": {
+        "client_filters": [
+            {
+                "name": "Country",
+                "parameters": {
+                    "operator": "In",
+                    "value": "India,UK,USA",
+                    "isActive": "true",
+                    "stageId": "0",
+                    "stageName": "stg1",
+                    "flightContextKey": "Country"
+                }
+            }
+        ]
+    }
+}
+```
