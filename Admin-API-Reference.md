@@ -325,3 +325,105 @@ Headers:
 ]
 ```
 
+# Get Filter-Operator Mapping
+Gets the list of filters and operators allowed to operate on them
+
+## HTTP Request
+GET api/v1/configuration/filters/operators/map
+
+### Headers
+| Header | Value | More Details |
+| :--- | :--- | ---: |
+| Content-Type | application/json |  |
+| Authorization | Bearer {token}. Required |  |
+| X-Application | Name of the tenant. Required |  |
+
+## HTTP Response
+Filters and the list of operators for each filter
+
+### Status Codes
+| Header | Value |
+| :--- | :--- |
+| 200 | Success |
+| 401 | Unauthorized (Issue with the bearer token) |
+| 500 | Unhandled failure |
+
+## Sample
+GET api/v1/configuration/filters/operators/map
+
+Headers:
+- x-application: Demo_Tenant
+
+#### Response
+```
+{
+    "Alias": [
+        "Equals",
+        "NotEquals",
+        "In",
+        "NotIn",
+        "LessThan",
+        "GreaterThan",
+        "MemberOfSecurityGroup",
+        "NotMemberOfSecurityGroup"
+    ],
+    "RoleGroup": [
+        "Equals",
+        "NotEquals",
+        "In",
+        "NotIn",
+        "LessThan",
+        "GreaterThan"
+    ],
+    "Date": [
+        "LessThan",
+        "GreaterThan"
+    ],
+    "Country": [
+        "Equals",
+        "NotEquals",
+        "In",
+        "NotIn",
+        "LessThan",
+        "GreaterThan"
+    ],
+    "Region": [
+        "Equals",
+        "NotEquals",
+        "In",
+        "NotIn",
+        "LessThan",
+        "GreaterThan"
+    ],
+    "Role": [
+        "Equals",
+        "NotEquals",
+        "In",
+        "NotIn",
+        "LessThan",
+        "GreaterThan"
+    ],
+    "UserUpn": [
+        "Equals",
+        "NotEquals",
+        "In",
+        "NotIn",
+        "LessThan",
+        "GreaterThan",
+        "MemberOfSecurityGroup",
+        "NotMemberOfSecurityGroup"
+    ],
+    "Generic": [
+        "Equals",
+        "NotEquals",
+        "In",
+        "NotIn",
+        "LessThan",
+        "GreaterThan"
+    ],
+    "RulesEngine": [
+        "Evaluates",
+        "NotEvaluates"
+    ]
+}
+```
