@@ -273,3 +273,55 @@ GET api/v1/featureflags
 
 ## HTTP Response
 List of Feature Flags
+
+### Status Codes
+| Header | Value |
+| :--- | :--- |
+| 200 | Success |
+| 401 | Unauthorized (Issue with the bearer token) |
+| 500 | Unhandled failure |
+
+# Get Filters
+Gets all the filters configured for a tenant
+
+## HTTP Request
+GET api/v1/configuration/filters
+
+### Headers
+| Header | Value | More Details |
+| :--- | :--- | ---: |
+| Content-Type | application/json |  |
+| Authorization | Bearer {token}. Required |  |
+| X-Application | Name of the tenant. Required |  |
+
+## HTTP Response
+List of filter names
+
+### Status Codes
+| Header | Value |
+| :--- | :--- |
+| 200 | Success |
+| 401 | Unauthorized (Issue with the bearer token) |
+| 500 | Unhandled failure |
+
+## Sample
+GET api/v1/configuration/filters
+
+Headers:
+- x-application: Demo_Tenant
+
+#### Response
+```
+[
+    "Alias",
+    "RoleGroup",
+    "Date",
+    "Country",
+    "Region",
+    "Role",
+    "UserUpn",
+    "Generic",
+    "RulesEngine"
+]
+```
+
