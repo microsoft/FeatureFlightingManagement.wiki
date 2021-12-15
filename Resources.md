@@ -31,4 +31,4 @@ Represents the rule and other attributes associated with a filter
 | IsActive | String | `True or False`. Determines if this filter is active (associated with Rings) |
 | StageId | String | `Number`. ID of the [stage or ring]() |
 | StageName | String | Display name of the [stage or ring]() |
-| FlightContextKey | String | Key of property that will used to extract the value from flight context, which will be used to operate against the `Value` |
+| FlightContextKey | String | Key of property that will used to extract the value from flight context, which will be used to operate against the `Value`. See [this scenario](https://github.com/microsoft/FeatureFlightingManagement/wiki/Feature-Toggle-Settings-Scenarios#scenario-3---setting-up-a-feature-flag-with-condition-that-users-email-must-belong-to-a-list-of-emails-but-flight-context-key-is-different) for more details |
