@@ -427,3 +427,62 @@ X-FlightContext Samples
 |`{ "Country": "UK", "UserPrincipalName": "tonystark@gmail.com", "EmpType": 3 }`| true | All rule passes |
 |`{ "Country": "UK", "UserPrincipalName": "tonystark@gmail.com", "EmpType": 7 }`| false | EmpType fails |
 |`{ "Country": "UK", "EmpType": 7 }`| false | UserPrincipalName is missing |
+
+## Scenario 11 - Feature flag with Complex Rule Engine with multiple local params
+Feature Flag
+```
+{
+    "name": "Scenario-11-Rule-Engine-Multiple-Local-Params",
+    "description": "Mail must belong to any of the configured value",
+    "enabled": true,
+    "environment": "dev",
+    "conditions": {
+        "client_filters": [
+            {
+                "name": "RulesEngine",
+                "parameters": {
+                    "operator": "Evaluates",
+                    "value": "Complex_Rule",
+                    "isActive": "true",
+                    "stageId": "1",
+                    "stageName": "stg1",
+                    "flightContextKey": "RulesEngine"
+                }
+            }
+        ]
+    }
+}
+```
+
+Rule Engine (Complex_Rule)
+```
+{
+    "WorkflowName": "Complex_Rule",
+    "Rules": [
+      {
+        "RuleName": "Allow onsite architects or offsite engineers",
+        "SuccessEvent": "Show_Architect_Dashboard",
+        "ErrorMessage": "Eval failed",
+        "ErrorType": "Error",
+        "LocalParams": [
+          {
+            "Name": "Onsite_Architects",
+            "Expression": "Country == \"USA\" OR Region == \"Europe\" AND JobTitle == \"Architect\""
+          },
+          {
+            "Name": "Offsite_Engineers",
+            "Expression": "Country == \"India\" AND JobTitle == \"Engineer\""
+          }
+        ],
+        "Expression": "Onsite_Architects == true || Offsite_Engineers == true"
+      }
+    ]
+  }
+```
+
+X-FlightContext Samples
+| Value | Result | Comments |
+| :--- | :--- | :--- |
+|`{ "Country": "USA", "Region": "America", "JobTitle": "Architect" }`| true | Matches first local param |
+|`{ "Country": "India", "Region": "Asia", "JobTitle": "Engineer" }`| true | Matches second local param |
+|`{ "Country": "India", "Region": "Asia", "JobTitle": "Architect" }`| false | Matches neither param |
