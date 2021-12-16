@@ -286,7 +286,7 @@ X-FlightContext Samples
 ## Scenario 8: Always ON feature flag (after global rollout)
 ```
 {
-    "name": "Scenario-1",
+    "name": "Scenario-8-Always-On",
     "description": "Mail must belong to any of the configured value",
     "enabled": true,
     "environment": "dev",
@@ -311,3 +311,53 @@ X-FlightContext Samples
 X-FlightContext Samples
 
 Will work for any combination of flight context
+
+## Scenario 9 - Feature flag with Simple Rule Engine
+Feature Flag
+```
+{
+    "name": "Scenario-9-Simple-Rule-Engine",
+    "description": "Mail must belong to any of the configured value",
+    "enabled": true,
+    "environment": "dev",
+    "conditions": {
+        "client_filters": [
+            {
+                "name": "RulesEngine",
+                "parameters": {
+                    "operator": "Evaluates",
+                    "value": "TestFeatureRule",
+                    "isActive": "true",
+                    "stageId": "1",
+                    "stageName": "stg1",
+                    "flightContextKey": "RulesEngine"
+                }
+            }
+        ]
+    }
+}
+```
+
+Rule Engine (TestFeatureRule)
+```
+{
+    "WorkflowName": "TestFeatureRule",
+    "Rules": [
+      {
+        "RuleName": "Country_India_UK",
+        "SuccessEvent": "Success_Country",
+        "ErrorMessage": "Country must be UK or India",
+        "ErrorType": "Error",
+        "RuleExpressionType": "LambdaExpression",
+        "Expression": "Country == \"UK\" OR Country == \"India\""
+      }
+    ]
+  }
+```
+
+X-FlightContext Samples
+| Value | Result | Comments |
+| :--- | :--- | :--- |
+|`{ "Country": "UK" }`| true | Countru_India_UK rule passes |
+|`{ "Country": "USA" }`| false | Countru_India_UK rule fails |
+|`{ "UPN": "jarvis@gmail.com" }`| true | Country input is not present |
