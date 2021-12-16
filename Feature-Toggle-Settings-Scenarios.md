@@ -1,7 +1,7 @@
 # Feature Toggle Settings Scenarios
 In this section we will discuss the various scenarios that you may encounter while creating/evaluating a feature toggle, and how the [feature flag]() will be configured in those scenarios.
 
-## Scenario 1 - Setting up a feature flag with condition that user's email must belong to a list of emails
+## Scenario 1 - Feature flag with condition that user's email must belong to a list of emails
 Feature Flag
 ```
 {
@@ -12,7 +12,7 @@ Feature Flag
     "conditions": {
         "client_filters": [
             {
-                "name": "UserMail",
+                "name": "Generic",
                 "parameters": {
                     "operator": "In",
                     "value": "tonystark@gmail.com,jarvis@gmail.com,peter.parker@outlook.com",
@@ -34,7 +34,7 @@ X-FlightContext Samples
 |`{ "UserMail": "bruce.wayne@gmail.com" }`| false | Email not part of the list |
 
 
-## Scenario 2 - Setting up a feature flag with condition that user's email must belong to a list of emails or the user must be from USA
+## Scenario 2 - Feature flag with condition that user's email must belong to a list of emails or the user must be from USA
 Feature Flag
 ```
 {
@@ -45,7 +45,7 @@ Feature Flag
     "conditions": {
         "client_filters": [
             {
-                "name": "UserMail",
+                "name": "Generic",
                 "parameters": {
                     "operator": "In",
                     "value": "tonystark@gmail.com,jarvis@gmail.com,peter.parker@outlook.com",
@@ -78,7 +78,7 @@ X-FlightContext Samples
 |`{ "UserMail": "bruce.wayne@gmail.com", "Country": "USA" }`| true | Email not part of the list but country passes |
 |`{ "UserMail": "bruce.wayne@gmail.com", "Country": "UK" }`| false | Not email nor country passes |
 
-## Scenario 3 - Setting up a feature flag with condition that user's email must belong to a list of emails (but flight context key is different)
+## Scenario 3 - Feature flag with condition that user's email must belong to a list of emails (but flight context key is different)
 Feature Flag
 ```
 {
@@ -89,7 +89,7 @@ Feature Flag
     "conditions": {
         "client_filters": [
             {
-                "name": "UserMail",
+                "name": "Generic",
                 "parameters": {
                     "operator": "In",
                     "value": "tonystark@gmail.com,jarvis@gmail.com,peter.parker@outlook.com",
@@ -112,7 +112,7 @@ X-FlightContext Samples
 |`{ "MailAddress": "jarvis@gmail.com" }`| false | Email not part of the list |
 
 
-## Scenario 4 - Setting up a draft/disabled feature flag 
+## Scenario 4 - Draft/disabled feature flag 
 Feature Flag
 ```
 {
@@ -123,7 +123,7 @@ Feature Flag
     "conditions": {
         "client_filters": [
             {
-                "name": "UserMail",
+                "name": "Generic",
                 "parameters": {
                     "operator": "In",
                     "value": "tonystark@gmail.com,jarvis@gmail.com,peter.parker@outlook.com",
@@ -143,3 +143,111 @@ X-FlightContext Samples
 | :--- | :--- | :--- |
 |`{ "UserMail": "jarvis@gmail.com" }`| false | Email part of the list but feature flag is disabled |
 |`{ "UserMail": "bruce.wayne@gmail.com" }`| false | Condition won't be evaluated since feature flag is disabled |
+
+
+## Scenario 5 - Feature flag with 2 stages/rings, with second Ring being disabled
+```
+{
+    "name": "Scenario-1",
+    "description": "Mail must belong to any of the configured value",
+    "enabled": false,
+    "environment": "dev",
+    "conditions": {
+        "client_filters": [
+            {
+                "name": "Generic",
+                "parameters": {
+                    "operator": "In",
+                    "value": "tonystark@gmail.com,jarvis@gmail.com,peter.parker@outlook.com",
+                    "isActive": "true",
+                    "stageId": "1",
+                    "stageName": "Ring 1",
+                    "flightContextKey": "UserMail"
+                }
+            },
+            {
+                "name": "Generic",
+                "parameters": {
+                    "operator": "In",
+                    "value": "tonystark@gmail.com,jarvis@gmail.com,peter.parker@outlook.com,wanda@vision.com,pepper.potts@gmail.com,thor@asgard.com",
+                    "isActive": "false",
+                    "stageId": "2",
+                    "stageName": "Ring 2",
+                    "flightContextKey": "UserMail"
+                }
+            }
+        ]
+    }
+}
+```
+
+X-FlightContext Samples
+| Value | Result | Comments |
+| :--- | :--- | :--- |
+|`{ "UserMail": "jarvis@gmail.com" }`| true | Email part of the Ring1's list |
+|`{ "UserMail": "thor@asgard.com" }`| false | Email part of Ring 2, but Ring 2 is disabled |
+
+## Scenario 6 - Feature flag with 2 stages/rings, with second Ring being disabled and each Ring having 2 filters
+```
+{
+    "name": "Scenario-1",
+    "description": "Mail must belong to any of the configured value",
+    "enabled": false,
+    "environment": "dev",
+    "conditions": {
+        "client_filters": [
+            {
+                "name": "Generic",
+                "parameters": {
+                    "operator": "In",
+                    "value": "tonystark@gmail.com,jarvis@gmail.com,peter.parker@outlook.com",
+                    "isActive": "true",
+                    "stageId": "1",
+                    "stageName": "Ring 1",
+                    "flightContextKey": "UserMail"
+                }
+            },
+            {
+                "name": "Country",
+                "parameters": {
+                    "operator": "Equal",
+                    "value": "USA",
+                    "isActive": "true",
+                    "stageId": "1",
+                    "stageName": "Ring 1",
+                    "flightContextKey": "Country"
+                }
+            },
+            {
+                "name": "Generic",
+                "parameters": {
+                    "operator": "In",
+                    "value": "tonystark@gmail.com,jarvis@gmail.com,peter.parker@outlook.com,wanda@vision.com,pepper.potts@gmail.com,thor@asgard.com",
+                    "isActive": "false",
+                    "stageId": "2",
+                    "stageName": "Ring 2",
+                    "flightContextKey": "UserMail"
+                }
+            },
+            {
+                "name": "Country",
+                "parameters": {
+                    "operator": "In",
+                    "value": "USA,India,UK",
+                    "isActive": "false",
+                    "stageId": "2",
+                    "stageName": "Ring 2",
+                    "flightContextKey": "Country"
+                }
+            }
+        ]
+    }
+}
+```
+
+X-FlightContext Samples
+| Value | Result | Comments |
+| :--- | :--- | :--- |
+|`{ "UserMail": "jarvis@gmail.com", "Country": "USA" }`| true | Email and Country part of the Ring 1's list |
+|`{ "UserMail": "thor@asgard.com", "Country": "USA" }`| true | Email part of Ring 2, but Ring 2 is disabled however Country part of Ring 1 |
+|`{ "UserMail": "thor@asgard.com", "Country": "UK" }`| false | Email and Country part of disabled Ring 2 |
