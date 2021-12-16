@@ -251,3 +251,34 @@ X-FlightContext Samples
 |`{ "UserMail": "jarvis@gmail.com", "Country": "USA" }`| true | Email and Country part of the Ring 1's list |
 |`{ "UserMail": "thor@asgard.com", "Country": "USA" }`| true | Email part of Ring 2, but Ring 2 is disabled however Country part of Ring 1 |
 |`{ "UserMail": "thor@asgard.com", "Country": "UK" }`| false | Email and Country part of disabled Ring 2 |
+
+Scenario 7 - Feature flag with UPN part of a Security Group/Office 365 Group
+```
+{
+    "name": "Scenario-1",
+    "description": "Mail must belong to any of the configured value",
+    "enabled": true,
+    "environment": "dev",
+    "conditions": {
+        "client_filters": [
+            {
+                "name": "UserUpn",
+                "parameters": {
+                    "operator": "MemberOfSecurityGroup",
+                    "value": "[{\"Name\":\"HERO_GROUP\",\"ObjectId\":\"HERO_GROUP_OIBJECT_ID_GUID\"}]",
+                    "isActive": "true",
+                    "stageId": "1",
+                    "stageName": "Ring 1",
+                    "flightContextKey": "UPN"
+                }
+            },
+        ]
+    }
+}
+```
+
+X-FlightContext Samples
+| Value | Result | Comments |
+| :--- | :--- | :--- |
+|`{ "UPN": "jarvis@gmail.com", "Country": "USA" }`| true | Assuming jarvis@gmail.com is part of HERO_GROUP |
+|`{ "UserMail": "mikefury@shield.com", "Country": "USA" }`| false | Assuming mikefury@shield.com is not part of HERO_GROUP |
