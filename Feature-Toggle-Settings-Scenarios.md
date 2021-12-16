@@ -252,7 +252,7 @@ X-FlightContext Samples
 |`{ "UserMail": "thor@asgard.com", "Country": "USA" }`| true | Email part of Ring 2, but Ring 2 is disabled however Country part of Ring 1 |
 |`{ "UserMail": "thor@asgard.com", "Country": "UK" }`| false | Email and Country part of disabled Ring 2 |
 
-Scenario 7 - Feature flag with UPN part of a Security Group/Office 365 Group
+## Scenario 7 - Feature flag with UPN part of a Security Group/Office 365 Group
 ```
 {
     "name": "Scenario-1",
@@ -280,5 +280,34 @@ Scenario 7 - Feature flag with UPN part of a Security Group/Office 365 Group
 X-FlightContext Samples
 | Value | Result | Comments |
 | :--- | :--- | :--- |
-|`{ "UPN": "jarvis@gmail.com", "Country": "USA" }`| true | Assuming jarvis@gmail.com is part of HERO_GROUP |
-|`{ "UserMail": "mikefury@shield.com", "Country": "USA" }`| false | Assuming mikefury@shield.com is not part of HERO_GROUP |
+|`{ "UPN": "jarvis@gmail.com" }`| true | Assuming jarvis@gmail.com is part of HERO_GROUP |
+|`{ "UPN": "mikefury@shield.com" }`| false | Assuming mikefury@shield.com is not part of HERO_GROUP |
+
+## Scenario 8: Always ON feature flag (after global rollout)
+```
+{
+    "name": "Scenario-1",
+    "description": "Mail must belong to any of the configured value",
+    "enabled": true,
+    "environment": "dev",
+    "conditions": {
+        "client_filters": [
+            {
+                "name": "Generic",
+                "parameters": {
+                    "operator": "Equals",
+                    "value": "1",
+                    "isActive": "true",
+                    "stageId": "1",
+                    "stageName": "Ring 1",
+                    "flightContextKey": "Enabled"
+                }
+            },
+        ]
+    }
+}
+```
+
+X-FlightContext Samples
+
+Will work for any combination of flight context
