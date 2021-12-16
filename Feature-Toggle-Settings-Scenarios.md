@@ -358,6 +358,72 @@ Rule Engine (TestFeatureRule)
 X-FlightContext Samples
 | Value | Result | Comments |
 | :--- | :--- | :--- |
-|`{ "Country": "UK" }`| true | Countru_India_UK rule passes |
-|`{ "Country": "USA" }`| false | Countru_India_UK rule fails |
+|`{ "Country": "UK" }`| true | Country_India_UK rule passes |
+|`{ "Country": "USA" }`| false | Country_India_UK rule fails |
 |`{ "UPN": "jarvis@gmail.com" }`| true | Country input is not present |
+
+## Scenario 10 - Feature flag with Rule Engine with multiple rules and additional operators
+Feature Flag
+```
+{
+    "name": "Scenario-10-Rule-Engine-Multiple-Rules",
+    "description": "Mail must belong to any of the configured value",
+    "enabled": true,
+    "environment": "dev",
+    "conditions": {
+        "client_filters": [
+            {
+                "name": "RulesEngine",
+                "parameters": {
+                    "operator": "Evaluates",
+                    "value": "TestFeatureRule",
+                    "isActive": "true",
+                    "stageId": "1",
+                    "stageName": "stg1",
+                    "flightContextKey": "RulesEngine"
+                }
+            }
+        ]
+    }
+}
+```
+
+Rule Engine (TestFeatureRule)
+```
+{
+    "WorkflowName": "TestFeatureRule",
+    "Rules": [
+      {
+        "RuleName": "Country_India_UK",
+        "SuccessEvent": "Success_Country",
+        "ErrorMessage": "Country must be UK or India",
+        "ErrorType": "Error",
+        "RuleExpressionType": "LambdaExpression",
+        "Expression": "Country == \"UK\" OR Country == \"India\""
+      },
+      {
+        "RuleName": "UPN_HERO_GROUP",
+        "SuccessEvent": "Success_UPN_Group",
+        "ErrorMessage": "UPN must be in HERO GROUP",
+        "ErrorType": "Error",
+        "RuleExpressionType": "LambdaExpression",
+        "Expression": "Operator.IsMember(UserPrincipalName, \"HERO_GROUP_OBJECT_ID\")"
+      },
+      {
+        "RuleName": "EmployeeType",
+        "SuccessEvent": "Success_EMP_IN",
+        "ErrorMessage": "Emp Type must be 1,2,3,4",
+        "ErrorType": "Error",
+        "RuleExpressionType": "LambdaExpression",
+        "Expression": "Operator.In(EmpType, \"1,2,3,4\")"
+      }
+    ]
+  }
+```
+
+X-FlightContext Samples
+| Value | Result | Comments |
+| :--- | :--- | :--- |
+|`{ "Country": "UK", "UserPrincipalName": "tonystark@gmail.com", "EmpType": 3 }`| true | All rule passes |
+|`{ "Country": "UK", "UserPrincipalName": "tonystark@gmail.com", "EmpType": 7 }`| false | EmpType fails |
+|`{ "Country": "UK", "EmpType": 7 }`| false | UserPrincipalName is missing |
