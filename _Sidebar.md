@@ -2,6 +2,11 @@
 * [Architecture](https://github.com/microsoft/FeatureFlightingManagement/wiki/Architecture)
 * [API Reference](https://github.com/microsoft/FeatureFlightingManagement/wiki/API-Reference)
 * [Admin API Reference](https://github.com/microsoft/FeatureFlightingManagement/wiki/Admin-API-Reference)
+* [Resources](https://github.com/microsoft/FeatureFlightingManagement/wiki/Resources)
+    * [Flag](https://github.com/microsoft/FeatureFlightingManagement/wiki/Resources#flag)
+    * [Flag Condition](https://github.com/microsoft/FeatureFlightingManagement/wiki/Resources#flag-condition)
+    * [Filter](https://github.com/microsoft/FeatureFlightingManagement/wiki/Resources#filter)
+    * [Filter Setting](https://github.com/microsoft/FeatureFlightingManagement/wiki/Resources#filter-settings)
 * Concepts
     * [Flight Context](https://github.com/microsoft/FeatureFlightingManagement/wiki/Concepts:--Flight-Context)
     * [Always ON Feature Flags](https://github.com/microsoft/FeatureFlightingManagement/wiki/Concepts:--Always-ON-feature-flag)
