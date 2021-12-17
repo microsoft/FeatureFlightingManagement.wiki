@@ -11,7 +11,7 @@
     * [Flight Context](https://github.com/microsoft/FeatureFlightingManagement/wiki/Concepts:--Flight-Context)
     * [Always ON Feature Flags](https://github.com/microsoft/FeatureFlightingManagement/wiki/Concepts:--Always-ON-feature-flag)
     * [Graph Integration - Groups](https://github.com/microsoft/FeatureFlightingManagement/wiki/Concepts:-Graph-Integration)
-    * [Rules Engine](https://github.com/microsoft/FeatureFlightingManagement/wiki/Concepts:-Graph-Integration)
+    * [Rules Engine](https://github.com/microsoft/FeatureFlightingManagement/wiki/Concepts:-Rules-Engine-Filter)
 * [Common Scenarios](https://github.com/microsoft/FeatureFlightingManagement/wiki/Feature-Toggle-Settings-Scenarios)
 * [Control Rollout 🔗](https://www.devcompost.com/post/control-rollout-1)
 * [Best Practices 🔗](https://www.devcompost.com/post/control-rollout-2)
