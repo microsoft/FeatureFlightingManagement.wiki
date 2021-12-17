@@ -7,3 +7,4 @@
     * [Flight Context](https://github.com/microsoft/FeatureFlightingManagement/wiki/Concepts:--Flight-Context)
     * [Always ON Feature Flags](https://github.com/microsoft/FeatureFlightingManagement/wiki/Concepts:--Always-ON-feature-flag)
     * [Graph Integration - Groups](https://github.com/microsoft/FeatureFlightingManagement/wiki/Concepts:-Graph-Integration)
+    * [Rules Engine](https://github.com/microsoft/FeatureFlightingManagement/wiki/Concepts:-Graph-Integration)
