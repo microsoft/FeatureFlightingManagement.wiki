@@ -37,9 +37,9 @@ Here are the common operators
 | Operator | Description | 
 | :--- | :--- |
 | Equals | Equates the flight context value and configured value | 
-| NotEquals | Opposite of Equals |
+| NotEquals | Opposite of `Equals` |
 | In | Value from flight context matches any of the configured value in the comma-separated string |
-| NotIn | Opposite of In |
+| NotIn | Opposite of `In` |
 | GreaterThan | Flight context value must be greater than the configured value (can be used for strings, numbers and dates) |
 | LesserThan | Flight context value must be smaller than the configured value (can be used for strings, numbers and dates) |
 
