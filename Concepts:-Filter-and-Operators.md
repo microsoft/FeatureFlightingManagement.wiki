@@ -48,7 +48,7 @@ The common operators can be used in all the filters.
 ## Special Operators
 Apart from the above common operators there are some special operators only allowed for some of the filters
 | Operator | Description | Supported Filter | Comments |
-| :--- | :--- |
+| :--- | :--- | :--- | :--- |
 | MemberOfSecurityGroup | Checks if the UserUPN is part of any of the configured Groups| UserUPN, Alias | [See more](https://github.com/microsoft/FeatureFlightingManagement/wiki/Concepts:-Graph-Integration) |
 | NotMemberOfSecurityGroup | Checks if the UserUPN is not part of any of the configured | UserUPN, Alias | [See more](https://github.com/microsoft/FeatureFlightingManagement/wiki/Concepts:-Graph-Integration) |
 | Evaluates | Returns true if the configured Rules Engine returns `true` | RulesEngine | [See more](https://github.com/microsoft/FeatureFlightingManagement/wiki/Concepts:-Rules-Engine-Filter) |
