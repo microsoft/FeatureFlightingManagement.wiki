@@ -27,6 +27,18 @@ Flight context key is a special attribute in every filter which allows you to ch
 `FlightContextKey` is very important for Generic filters.
 
 ## Generic Filter
-If none of the Present Filters match your requirement you can create a Generic filter. For example you might want to create a filter based on User's IP address. Since there is no preset of IP Address, you will need to create a Generic filter for IP Address. The flight context key must be set for a generic filter, for selecting the required attribute from Flight Context. See [this scenario](https://github.com/microsoft/FeatureFlightingManagement/wiki/Feature-Toggle-Settings-Scenarios#scenario-12---feature-flag-with-generic-filter-ip-address) for an example.
+If none of the Present Filters match your requirement you can create a Generic filter. For example you might want to create a filter based on User's IP address. Since there is no preset of IP Address, you will need to create a Generic filter for IP Address. The flight context key must be set for a generic filter, for selecting the required attribute from Flight Context. Check [this scenario](https://github.com/microsoft/FeatureFlightingManagement/wiki/Feature-Toggle-Settings-Scenarios#scenario-12---feature-flag-with-generic-filter-ip-address) for an example.
 
 
+#Operator
+Specifies the kind of operation that will be performed to evaluate a filter condition. For e.g., if you want to equate a value you will use the `Equal` filter, if you need to check if a value is part of the list then you will use the `In` operator.
+
+Here are the common operators
+| Operator | Description | 
+| :--- | :--- |
+| Equals | Equates 2 flight context value and configured value | 
+| NotEquals | Opposite of Equals |
+| In | Value from flight context matches any of the configured value in the comma-separated string |
+| NotIn | Opposite of In |
+| GreaterThan | Flight context value must be greater than the configured value (can be used for strings, numbers and dates) |
+| LesserThan | Flight context value must be smaller than the configured value (can be used for strings, numbers and dates) |
