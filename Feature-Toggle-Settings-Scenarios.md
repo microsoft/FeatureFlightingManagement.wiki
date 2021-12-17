@@ -1,25 +1,25 @@
 # Feature Toggle Settings Scenarios
 In this section we will discuss the various scenarios that you may encounter while creating/evaluating a feature toggle, and how the [feature flag]() will be configured in those scenarios.
 
-## Scenario 1 - Feature flag with condition that user's email must belong to a list of emails
+## Scenario 1 - Feature flag with condition that user's UPN must belong to a list of UPN
 Feature Flag
 ```
 {
-    "name": "Scenario-1",
-    "description": "Mail must belong to any of the configured value",
+    "name": "Scenario-1-Single-Filter",
+    "description": "UPN must belong to any of the configured value",
     "enabled": true,
     "environment": "dev",
     "conditions": {
         "client_filters": [
             {
-                "name": "Generic",
+                "name": "UserUPN",
                 "parameters": {
                     "operator": "In",
                     "value": "tonystark@gmail.com,jarvis@gmail.com,peter.parker@outlook.com",
                     "isActive": "true",
                     "stageId": "0",
                     "stageName": "Ring 1",
-                    "flightContextKey": "UserMail"
+                    "flightContextKey": "UserUPN"
                 }
             }
         ]
@@ -30,29 +30,29 @@ Feature Flag
 X-FlightContext Samples
 | Value | Result | Comments |
 | :--- | :--- | :--- |
-|`{ "UserMail": "jarvis@gmail.com" }`| true | Email part of the list |
-|`{ "UserMail": "bruce.wayne@gmail.com" }`| false | Email not part of the list |
+|`{ "UserUPN": "jarvis@gmail.com" }`| true | UPN part of the list |
+|`{ "UserUPN": "bruce.wayne@gmail.com" }`| false | UPN not part of the list |
 
 
-## Scenario 2 - Feature flag with condition that user's email must belong to a list of emails or the user must be from USA
+## Scenario 2 - Feature flag with condition that user's UPN must belong to a list of UPNs or the user must be from USA
 Feature Flag
 ```
 {
-    "name": "Scenario-1",
+    "name": "Scenario-2-Multi-Filter",
     "description": "Mail must belong to any of the configured value",
     "enabled": true,
     "environment": "dev",
     "conditions": {
         "client_filters": [
             {
-                "name": "Generic",
+                "name": "UserUPN",
                 "parameters": {
                     "operator": "In",
                     "value": "tonystark@gmail.com,jarvis@gmail.com,peter.parker@outlook.com",
                     "isActive": "true",
                     "stageId": "0",
                     "stageName": "Ring 1",
-                    "flightContextKey": "UserMail"
+                    "flightContextKey": "UserUPN"
                 }
             },
             {
@@ -74,29 +74,29 @@ Feature Flag
 X-FlightContext Samples
 | Value | Result | Comments |
 | :--- | :--- | :--- |
-|`{ "UserMail": "jarvis@gmail.com", "Country": "USA" }`| true | Both email and country matches |
-|`{ "UserMail": "bruce.wayne@gmail.com", "Country": "USA" }`| true | Email not part of the list but country passes |
-|`{ "UserMail": "bruce.wayne@gmail.com", "Country": "UK" }`| false | Not email nor country passes |
+|`{ "UserUPN": "jarvis@gmail.com", "Country": "USA" }`| true | Both UPN and country matches |
+|`{ "UserUPN": "bruce.wayne@gmail.com", "Country": "USA" }`| true | UPN not part of the list but country passes |
+|`{ "UserUPN": "bruce.wayne@gmail.com", "Country": "UK" }`| false | Nor UPN neither country passes |
 
-## Scenario 3 - Feature flag with condition that user's email must belong to a list of emails (but flight context key is different)
+## Scenario 3 - Feature flag with condition that user's UPN must belong to a list of UPNs (but flight context key is different)
 Feature Flag
 ```
 {
-    "name": "Scenario-1",
+    "name": "Scenario-3-Context-Key",
     "description": "Mail must belong to any of the configured value",
     "enabled": true,
     "environment": "dev",
     "conditions": {
         "client_filters": [
             {
-                "name": "Generic",
+                "name": "UserUPN",
                 "parameters": {
                     "operator": "In",
                     "value": "tonystark@gmail.com,jarvis@gmail.com,peter.parker@outlook.com",
                     "isActive": "true",
                     "stageId": "0",
                     "stageName": "Ring 1",
-                    "flightContextKey": "MailAddress"
+                    "flightContextKey": "Id"
                 }
             }
         ]
@@ -107,16 +107,16 @@ Feature Flag
 X-FlightContext Samples
 | Value | Result | Comments |
 | :--- | :--- | :--- |
-|`{ "MailAddress": "jarvis@gmail.com" }`| true | Email part of the list |
-|`{ "UserMail": "jarvis@gmail.com" }`| false | The required key `MailAddress` is not present in the context |
-|`{ "MailAddress": "jarvis@gmail.com" }`| false | Email not part of the list |
+|`{ "Id": "jarvis@gmail.com" }`| true | UPN part of the list |
+|`{ "UserUPN": "jarvis@gmail.com" }`| false | The required key `Id` is not present in the context |
+|`{ "Id": "jarvis@gmail.com" }`| false | UPN not part of the list |
 
 
 ## Scenario 4 - Draft/disabled feature flag 
 Feature Flag
 ```
 {
-    "name": "Scenario-1",
+    "name": "Scenario-4-Disabled",
     "description": "Mail must belong to any of the configured value",
     "enabled": false,
     "environment": "dev",
@@ -148,7 +148,7 @@ X-FlightContext Samples
 ## Scenario 5 - Feature flag with 2 stages/rings, with second Ring being disabled
 ```
 {
-    "name": "Scenario-1",
+    "name": "Scenario-5-Multi-Ring",
     "description": "Mail must belong to any of the configured value",
     "enabled": false,
     "environment": "dev",
@@ -190,7 +190,7 @@ X-FlightContext Samples
 ## Scenario 6 - Feature flag with 2 stages/rings, with second Ring being disabled and each Ring having 2 filters
 ```
 {
-    "name": "Scenario-1",
+    "name": "Scenario-6-Rings",
     "description": "Mail must belong to any of the configured value",
     "enabled": false,
     "environment": "dev",
