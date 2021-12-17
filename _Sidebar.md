@@ -9,6 +9,11 @@
     * [Filter Setting](https://github.com/microsoft/FeatureFlightingManagement/wiki/Resources#filter-settings)
 * Concepts
     * [Filters and Operators](https://github.com/microsoft/FeatureFlightingManagement/wiki/Concepts:-Filter-and-Operators)
+         * [Preset Filters](https://github.com/microsoft/FeatureFlightingManagement/wiki/Concepts:-Filter-and-Operators#preset-filters)
+         * [Flight Context Key](https://github.com/microsoft/FeatureFlightingManagement/wiki/Concepts:-Filter-and-Operators#flightcontextkey)
+         * [Generic Filter](https://github.com/microsoft/FeatureFlightingManagement/wiki/Concepts:-Filter-and-Operators#generic-filter)
+         * [Operators](https://github.com/microsoft/FeatureFlightingManagement/wiki/Concepts:-Filter-and-Operators#operator)
+         * [Special Operators](https://github.com/microsoft/FeatureFlightingManagement/wiki/Concepts:-Filter-and-Operators#special-operators)
     * [Flight Context](https://github.com/microsoft/FeatureFlightingManagement/wiki/Concepts:--Flight-Context)
     * [Always ON Feature Flags](https://github.com/microsoft/FeatureFlightingManagement/wiki/Concepts:--Always-ON-feature-flag)
     * [Graph Integration - Groups](https://github.com/microsoft/FeatureFlightingManagement/wiki/Concepts:-Graph-Integration)
