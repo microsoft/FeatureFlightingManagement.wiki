@@ -10,3 +10,4 @@
 * [Common Scenarios](https://github.com/microsoft/FeatureFlightingManagement/wiki/Feature-Toggle-Settings-Scenarios)
 * [Control Rollout 🔗](https://www.devcompost.com/post/control-rollout-1){:target="_blank"}
 * [Best Practices 🔗](https://www.devcompost.com/post/control-rollout-2){:target="_blank"}
+* <a href="https://www.devcompost.com/post/control-rollout-1" target="_blank">Controlled Feature Rollout</a>
