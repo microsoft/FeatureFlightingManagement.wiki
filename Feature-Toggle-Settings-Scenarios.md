@@ -486,3 +486,36 @@ X-FlightContext Samples
 |`{ "Country": "USA", "Region": "America", "JobTitle": "Architect" }`| true | Matches first local param |
 |`{ "Country": "India", "Region": "Asia", "JobTitle": "Engineer" }`| true | Matches second local param |
 |`{ "Country": "India", "Region": "Asia", "JobTitle": "Architect" }`| false | Matches neither param |
+
+
+## Scenario 12 - Feature flag with Generic filter (IP Address)
+Feature Flag
+```
+{
+    "name": "Scenario-12-Generic-IP-Address",
+    "description": "IP Address must be in the list",
+    "enabled": true,
+    "environment": "dev",
+    "conditions": {
+        "client_filters": [
+            {
+                "name": "Generic",
+                "parameters": {
+                    "operator": "In",
+                    "value": "192.89.10.32,194.67.91.01,251.87.15.42,199.65.98.03",
+                    "isActive": "true",
+                    "stageId": "0",
+                    "stageName": "Ring 1",
+                    "flightContextKey": "IPAddress"
+                }
+            }
+        ]
+    }
+}
+```
+
+X-FlightContext Samples
+| Value | Result | Comments |
+| :--- | :--- | :--- |
+|`{ "UserUPN": "jarvis@gmail.com" }`| true | UPN part of the list |
+|`{ "UserUPN": "bruce.wayne@gmail.com" }`| false | UPN not part of the list |
