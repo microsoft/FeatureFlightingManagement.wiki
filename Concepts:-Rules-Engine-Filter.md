@@ -22,4 +22,9 @@ Rules Engine supports writing dynamic Linq Lambda operations, so you can use sim
 | In | Checks if a given value belongs to a list of values. The list of values are given in comma-separated string. | `Operator.In(EmpType, \"1,2,3,4\")` |
 | NotIn | Checks if a given value doesn't belongs to a list of values. The list of values are given in comma-separated string. | `Operator.NotIn(EmpType, \"5,6,7,8\")` |
 
-Check [this scenario](https://github.com/microsoft/FeatureFlightingManagement/wiki/Feature-Toggle-Settings-Scenarios#scenario-10---feature-flag-with-rule-engine-with-multiple-rules-and-additional-operators) to evaluate a a Rule Engine with custom operators and multiple rules.
+Check [this scenario](https://github.com/microsoft/FeatureFlightingManagement/wiki/Feature-Toggle-Settings-Scenarios#scenario-10---feature-flag-with-rule-engine-with-multiple-rules-and-additional-operators) to evaluate a Rule Engine with custom operators and multiple rules.
+
+## Complex Relations
+By default, all the Rules in a Workflow are joined using `AND` operators. Hence, for a feature flag to be `true` all the rules must evaluate to `true`. To create more complex relations, you can either create a single rule with the complex lamda expression, or leverage [LocalParams](https://github.com/microsoft/RulesEngine/wiki/Getting-Started#localparams). Using LocalParams you can assign a conditional expression to a variable and then join these parameters.
+
+Check [this scenario](https://github.com/microsoft/FeatureFlightingManagement/wiki/Feature-Toggle-Settings-Scenarios#scenario-11---feature-flag-with-complex-rule-engine-with-multiple-local-params) to understand how to utilize LocalParams.
