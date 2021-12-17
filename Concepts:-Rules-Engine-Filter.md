@@ -8,4 +8,18 @@ For utilizing Rules Engine, you will need to create a filter of type `RulesEngin
 
 Each workflow in a rule engine can have multiple Rules, the feature flag will be evaluated to `true` only if all the rules passes.
 
+## Flight Context Input
+The flight context object (header `x-flightcontext`) is passed an input to the Rule Engine workflow. Hence, if the Rule engine as an expression `Country == \"UK\"` then the property `Country` should be present in the flight context object
+
+Check [this scenario](https://github.com/microsoft/FeatureFlightingManagement/wiki/Feature-Toggle-Settings-Scenarios#scenario-9---feature-flag-with-simple-rule-engine) to evaluate a Simple Rule Engine in a feature flag.
+
 ## Additional Operators
+Rules Engine supports writing dynamic Linq Lambda operations, so you can use simple operators (`=`, `!=`, '>', etc.) and relational operators like (`||`, `&&`). However, this restricts usage of Graph operators like checking if an User belongs to a Security Group. We leverage [ReSettings](https://github.com/microsoft/RulesEngine/wiki/Getting-Started#resettings) in Rules Engine to allow custom Operators. that cannot be written in Lamda expressions. All the additional operators are exposed as part of the `Operator` static class. As of now the following Customer Operators are allowed
+| Operator | Description | Example Usage |
+| :--- | :--- | :--- |
+| IsMember | Checks if the UPN is part of a Security Group. The UPN and the Group ID are needed as parameters. | `Operator.IsMember(UserPrincipalName, \"HERO_GROUP_OBJECT_ID\")` |
+| IsNotMember | Checks if the UPN is not part of a Security Group. The UPN and the Group ID are needed as parameters. | `Operator.IsNotMember(UserPrincipalName, \"NON_HERO_GROUP_OBJECT_ID\")` |
+| In | Checks if a given value belongs to a list of values. The list of values are given in comma-separated string. | `Operator.In(EmpType, \"1,2,3,4\")` |
+| NotIn | Checks if a given value doesn't belongs to a list of values. The list of values are given in comma-separated string. | `Operator.NotIn(EmpType, \"5,6,7,8\")` |
+
+Check [this scenario](https://github.com/microsoft/FeatureFlightingManagement/wiki/Feature-Toggle-Settings-Scenarios#scenario-10---feature-flag-with-rule-engine-with-multiple-rules-and-additional-operators) to evaluate a a Rule Engine with custom operators and multiple rules.
