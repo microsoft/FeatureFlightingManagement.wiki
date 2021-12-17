@@ -30,15 +30,26 @@ Flight context key is a special attribute in every filter which allows you to ch
 If none of the Present Filters match your requirement you can create a Generic filter. For example you might want to create a filter based on User's IP address. Since there is no preset of IP Address, you will need to create a Generic filter for IP Address. The flight context key must be set for a generic filter, for selecting the required attribute from Flight Context. Check [this scenario](https://github.com/microsoft/FeatureFlightingManagement/wiki/Feature-Toggle-Settings-Scenarios#scenario-12---feature-flag-with-generic-filter-ip-address) for an example.
 
 
-#Operator
+# Operator
 Specifies the kind of operation that will be performed to evaluate a filter condition. For e.g., if you want to equate a value you will use the `Equal` filter, if you need to check if a value is part of the list then you will use the `In` operator.
 
 Here are the common operators
 | Operator | Description | 
 | :--- | :--- |
-| Equals | Equates 2 flight context value and configured value | 
+| Equals | Equates the flight context value and configured value | 
 | NotEquals | Opposite of Equals |
 | In | Value from flight context matches any of the configured value in the comma-separated string |
 | NotIn | Opposite of In |
 | GreaterThan | Flight context value must be greater than the configured value (can be used for strings, numbers and dates) |
 | LesserThan | Flight context value must be smaller than the configured value (can be used for strings, numbers and dates) |
+
+The common operators can be used in all the filters.
+
+## Special Operators
+Apart from the above common operators there are some special operators only allowed for some of the filters
+| Operator | Description | Supported Filter | Comments |
+| :--- | :--- |
+| MemberOfSecurityGroup | Checks if the UserUPN is part of any of the configured Groups| UserUPN, Alias | [See more](https://github.com/microsoft/FeatureFlightingManagement/wiki/Concepts:-Graph-Integration) |
+| NotMemberOfSecurityGroup | Checks if the UserUPN is not part of any of the configured | UserUPN, Alias | [See more](https://github.com/microsoft/FeatureFlightingManagement/wiki/Concepts:-Graph-Integration) |
+| Evaluates | Returns true if the configured Rules Engine returns `true` | RulesEngine | [See more](https://github.com/microsoft/FeatureFlightingManagement/wiki/Concepts:-Rules-Engine-Filter) |
+| NotEvaluates | Returns true if the configured Rules Engine returns `false` | RulesEngine | [See more](https://github.com/microsoft/FeatureFlightingManagement/wiki/Concepts:-Rules-Engine-Filter) |
