@@ -517,5 +517,6 @@ Feature Flag
 X-FlightContext Samples
 | Value | Result | Comments |
 | :--- | :--- | :--- |
-|`{ "UserUPN": "jarvis@gmail.com" }`| true | UPN part of the list |
-|`{ "UserUPN": "bruce.wayne@gmail.com" }`| false | UPN not part of the list |
+|`{ "IPAddress": "199.65.98.03" }`| true | IP Address part of the list |
+|`{ "IPAddress": "180.30.45.62" }`| false | IP Address not part of the list |
+|`{ "IP": "199.65.98.03" }`| false | The key `IP Address` is not present in the flight context |
