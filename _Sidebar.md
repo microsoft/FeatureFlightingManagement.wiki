@@ -8,6 +8,7 @@
     * [Filter](https://github.com/microsoft/FeatureFlightingManagement/wiki/Resources#filter)
     * [Filter Setting](https://github.com/microsoft/FeatureFlightingManagement/wiki/Resources#filter-settings)
 * Concepts
+    * [Filters and Operators](https://github.com/microsoft/FeatureFlightingManagement/wiki/Concepts:-Filter-and-Operators)
     * [Flight Context](https://github.com/microsoft/FeatureFlightingManagement/wiki/Concepts:--Flight-Context)
     * [Always ON Feature Flags](https://github.com/microsoft/FeatureFlightingManagement/wiki/Concepts:--Always-ON-feature-flag)
     * [Graph Integration - Groups](https://github.com/microsoft/FeatureFlightingManagement/wiki/Concepts:-Graph-Integration)
