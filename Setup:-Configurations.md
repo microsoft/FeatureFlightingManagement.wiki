@@ -77,6 +77,7 @@ Most of the configurations are stored in Azure App Configuration and not in the 
 Changing following configuration sections can cause issues, so default values should be used. Code changes might be required
 - Application
 - Authorization
+- [FlightingDefaultContextParams](https://github.com/microsoft/FeatureFlightingManagement/wiki/Concepts:--Always-ON-feature-flag)
 
 ### Graph Configuration
 This section is needed if you need to integrate filters with Graphs (i.e. create conditions based on Groups in AAD). The Client ID refers to the AAD Client which has permissions to read members of a Group from AAD. You will need to need to add any of the below Application type permission
@@ -86,7 +87,9 @@ This section is needed if you need to integrate filters with Graphs (i.e. create
 - Group.ReadWrite.All
 - Directory.Read.All
 
-See the [official documentation](https://docs.microsoft.com/en-us/graph/api/group-list-members?view=graph-rest-1.0&tabs=http) from more details
+See the [official documentation](https://docs.microsoft.com/en-us/graph/api/group-list-members?view=graph-rest-1.0&tabs=http) from more details.
+
+Based on your tenant settings you may need to get an Admin Consent from your tenant admins (mandatory for internal Microsoft teams).
 
 ### Environments
 Read the [Environment concept](https://github.com/microsoft/FeatureFlightingManagement/wiki/Concepts:--Environment) to understand about main environment and sub-environments.
@@ -94,3 +97,37 @@ Read the [Environment concept](https://github.com/microsoft/FeatureFlightingMana
 The `Env:Label` is the primary environment. We recommend keeping the value as `PROD` or `PPE`.
 
 The `Env:Supported` is a comma-separated list of sub-environments for the main environment. For Production we suggest keeping a single value `Prod`, for Non Production environments, you can use as many sub-environments as required (for e.g., `Dev,SIT,UAT`).
+
+### Deploying
+The above JSON needs to be filled with the appropriate values and then imported to your Azure App Configuration instance. See the [official documentation to know more about the steps required to import JSON file](https://docs.microsoft.com/en-us/azure/azure-app-configuration/howto-import-export-data#import-data).
+
+Use these settings
+- For language: .NET
+- File Type: JSON
+- Separator: `:`
+- Prefix: _Empty_
+- Label: Feature-Flight-Management-Config _(You can change this label as per your requirement, but ensure changing the label in Environment configurations)_
+
+## Environment Configuration
+App Configuration contains the major configurations required for the application. Some configuration settings are kept as Environment configurations which can be kept as in the App Service or the appsettings.json file.
+```
+{
+  "AppConfiguration": {
+    "ConnectionStringLocation": "<<Secret Key in Key Vault containing the connection string for the Azure App Configuration. Default - AppConfiguration-ConnectionString>>",
+    "ConfigurationCommonLabel": "<<Label for your configurations. Default - Feature-Flight-Management-Config>>",
+    "ConfigurationEnvLabel": "<<If you are using same App Configuration for multiple main environments, then use this secondary label>>",
+    "FeatureFlightsLabel": "<<Label for the feature flags. Should be same as Env:Label. Values - PROD or PPE"
+  },
+  "FeatureManagement": {
+    "*": true
+  },
+  "Keyvault": {
+    "Name": "<<Name of the key vault with your secrets>>",
+    "EndpointUrl": "<<URL of the key vault with your secrets>>",
+    "PollingIntervalInHours": 1
+  }
+}
+
+```
+
+You can add the above settings in your CD pipeline.
