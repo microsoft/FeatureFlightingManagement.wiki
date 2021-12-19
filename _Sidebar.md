@@ -21,6 +21,7 @@
     * [Rules Engine](https://github.com/microsoft/FeatureFlightingManagement/wiki/Concepts:-Rules-Engine-Filter)
     * [Environments](https://github.com/microsoft/FeatureFlightingManagement/wiki/Concepts:--Environment)
 * [Setup](https://github.com/microsoft/FeatureFlightingManagement/wiki/Setup)
+   * [Infrastructure Setup](https://github.com/microsoft/FeatureFlightingManagement/wiki/Setup#infrastructure-setup)
    * [Configuration](https://github.com/microsoft/FeatureFlightingManagement/wiki/Setup:-Configurations)
 * [Common Scenarios](https://github.com/microsoft/FeatureFlightingManagement/wiki/Feature-Toggle-Settings-Scenarios)
 * [Control Rollout 🔗](https://www.devcompost.com/post/control-rollout-1)
