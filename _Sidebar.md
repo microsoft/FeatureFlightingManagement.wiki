@@ -20,6 +20,8 @@
     * [Graph Integration - Groups](https://github.com/microsoft/FeatureFlightingManagement/wiki/Concepts:-Graph-Integration)
     * [Rules Engine](https://github.com/microsoft/FeatureFlightingManagement/wiki/Concepts:-Rules-Engine-Filter)
     * [Environments](https://github.com/microsoft/FeatureFlightingManagement/wiki/Concepts:--Environment)
+* Setup
+   * [Configuration](https://github.com/microsoft/FeatureFlightingManagement/wiki/Setup:-Configurations)
 * [Common Scenarios](https://github.com/microsoft/FeatureFlightingManagement/wiki/Feature-Toggle-Settings-Scenarios)
 * [Control Rollout 🔗](https://www.devcompost.com/post/control-rollout-1)
 * [Best Practices 🔗](https://www.devcompost.com/post/control-rollout-2)
