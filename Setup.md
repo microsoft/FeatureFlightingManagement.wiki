@@ -23,7 +23,19 @@ The following Azure infrastructure is required:
 
    Used for load balancing the workloads between multiple regions. You can use any load balancing solutions.
 
+6. [Azure Storage](https://azure.microsoft.com/en-in/services/storage/blobs/)
+
+   Azure Blobs are required for storing JSON workflows. Azure Storage is only required if you are using [Rules Engine filter](https://github.com/microsoft/FeatureFlightingManagement/wiki/Concepts:-Rules-Engine-Filter).
+
 Create the above infrastructure, you can refer the links to the official documentation to learn more about setting up the infrastructure.
 
 ### Managed Identities (recommended)
 We recommend using Managed Identities to connect to Key Vault. You will need to enable Managed Identity in the Azure App Service and then provide `Get` and `List` secrets access to the Azure App Service in your Key Vault. See the [official documentation](https://docs.microsoft.com/en-us/samples/azure-samples/app-service-msi-keyvault-dotnet/keyvault-msi-appservice-sample/) to know more about the process.
+
+## Configuration
+After the infrastructure setup is completed you will need to add the configurations required by the API. The following type of configurations are required
+1. Environment Configurations - Configurations required for pointing to the Azure App Configuration and Key Vault.
+2. Azure App Configurations - External configuration required by the API.
+3. Key Vault Secrets - Connection string and secrets that need to be stored securely.
+
+See the [configuration section](https://github.com/microsoft/FeatureFlightingManagement/wiki/Setup:-Configurations) to know more about the configurations.
