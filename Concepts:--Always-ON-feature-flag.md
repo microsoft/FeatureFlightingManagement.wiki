@@ -36,7 +36,7 @@ This is how your feature flag will look like
     }
 }
 ```
-
+In the above flag, Ring 2 is the global rollout stage which is enabled for all.
 
 ## Clean Up
 Setting the `Enabled` condition is a fast way to expose the feature flag, however in the long run the feature flag must be deleted from the system and the code to check the condition of the feature flag in the client application must also be deleted. As a best practice, the legacy code should also be deleted.
