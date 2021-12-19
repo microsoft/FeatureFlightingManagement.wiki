@@ -23,6 +23,7 @@
 * [Setup](https://github.com/microsoft/FeatureFlightingManagement/wiki/Setup)
    * [Infrastructure Setup](https://github.com/microsoft/FeatureFlightingManagement/wiki/Setup#infrastructure-setup)
    * [Configuration](https://github.com/microsoft/FeatureFlightingManagement/wiki/Setup:-Configurations)
+   * [Pipelines](https://github.com/microsoft/FeatureFlightingManagement/wiki/Setup:-Pipelines)
 * [Common Scenarios](https://github.com/microsoft/FeatureFlightingManagement/wiki/Feature-Toggle-Settings-Scenarios)
 * [Control Rollout 🔗](https://www.devcompost.com/post/control-rollout-1)
 * [Best Practices 🔗](https://www.devcompost.com/post/control-rollout-2)
