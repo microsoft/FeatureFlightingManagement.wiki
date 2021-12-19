@@ -87,3 +87,10 @@ This section is needed if you need to integrate filters with Graphs (i.e. create
 - Directory.Read.All
 
 See the [official documentation](https://docs.microsoft.com/en-us/graph/api/group-list-members?view=graph-rest-1.0&tabs=http) from more details
+
+### Environments
+Read the [Environment concept](https://github.com/microsoft/FeatureFlightingManagement/wiki/Concepts:--Environment) to understand about main environment and sub-environments.
+
+The `Env:Label` is the primary environment. We recommend keeping the value as `PROD` or `PPE`.
+
+The `Env:Supported` is a comma-separated list of sub-environments for the main environment. For Production we suggest keeping a single value `Prod`, for Non Production environments, you can use as many sub-environments as required (for e.g., `Dev,SIT,UAT`).
