@@ -131,3 +131,8 @@ App Configuration contains the major configurations required for the application
 ```
 
 You can add the above settings in your CD pipeline.
+
+## Key Vault Secrets
+The following secrets are required in the Key Vault
+- AppConfiguration-ConnectionString - Connection String for the Azure App Configuration
+- MS-Graph-Secret - AAD Client Secret for the Client ID used for invoking Graph
