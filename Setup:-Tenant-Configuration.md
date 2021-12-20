@@ -1,8 +1,8 @@
 # Configurations: Tenant Configuration
-For each tenant a new configuration Section must be added containing specific configuration for the boarded tenant. This configuration needs to be added in Azure App Configuration. A new configuration Section called `Tenant` must be added and with this section configurations for all tenants need to be added. For a tenant with name 'DemoPartner' add a section called 'DemoPartner' under the `Tenant` section with the following JSON (sample JSON)
+For each tenant a new configuration Section must be added containing specific configuration for the boarded tenant. This configuration needs to be added in Azure App Configuration. A new configuration Section called `Tenant` must be added and with this section configurations for all tenants need to be added. For a tenant with name 'Demo Partner' add a section called 'DEMO_PARTNER' (replace space with '_' and convert to upper case) under the `Tenant` section with the following JSON (sample JSON)
 ```
 {
-    "Name": "DemoPartner",
+    "Name": "Demo Partner",
     "ShortName": "Demo",
     "Authorization": {
         "Administrators": "<<Comma-separated list of AAD Application IDs having admin access on this tenant>>",
