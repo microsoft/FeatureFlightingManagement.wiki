@@ -11,7 +11,7 @@ Feature Flighting Management is used for creating, editing and evaluating Featur
 We will talk about each feature in details.
 
 ## Content
-* [Overview](https://github.com/microsoft/FeatureFlightingManagement/wiki/Overview)
+* [Overview](https://github.com/microsoft/FeatureFlightingManagement/wiki)
 * [Architecture](https://github.com/microsoft/FeatureFlightingManagement/wiki/Architecture)
 * [API Reference](https://github.com/microsoft/FeatureFlightingManagement/wiki/API-Reference)
 * [Admin API Reference](https://github.com/microsoft/FeatureFlightingManagement/wiki/Admin-API-Reference)
@@ -33,9 +33,11 @@ We will talk about each feature in details.
     * [Graph Integration - Groups](https://github.com/microsoft/FeatureFlightingManagement/wiki/Concepts:-Graph-Integration)
     * [Rules Engine](https://github.com/microsoft/FeatureFlightingManagement/wiki/Concepts:-Rules-Engine-Filter)
     * [Environments](https://github.com/microsoft/FeatureFlightingManagement/wiki/Concepts:--Environment)
+    * [Multi Tenancy](https://github.com/microsoft/FeatureFlightingManagement/wiki/Concepts:-Multi-Tenancy)
 * [Setup](https://github.com/microsoft/FeatureFlightingManagement/wiki/Setup)
    * [Infrastructure Setup](https://github.com/microsoft/FeatureFlightingManagement/wiki/Setup#infrastructure-setup)
    * [Configuration](https://github.com/microsoft/FeatureFlightingManagement/wiki/Setup:-Configurations)
+        * [Tenant Configuration](https://github.com/microsoft/FeatureFlightingManagement/wiki/Setup:-Tenant-Configuration)
    * [Pipelines](https://github.com/microsoft/FeatureFlightingManagement/wiki/Setup:-Pipelines)
 * [Common Scenarios](https://github.com/microsoft/FeatureFlightingManagement/wiki/Feature-Toggle-Settings-Scenarios)
 * [Control Rollout 🔗](https://www.devcompost.com/post/control-rollout-1)
