@@ -248,7 +248,7 @@ Headers:
 #### Response
 `204`
 
-# Active stage
+# Activate stage
 Activates the stage of a flag. All stages in the feature flag will be de-activated except the stage name passed in the route parameter. This API is used for promoting and rolling back rings.
 
 ## HTTP Request
