@@ -12,12 +12,13 @@ POST api/v1/featureflags
 ### Headers
 | Header | Value | More Details |
 | :--- | :--- | ---: |
-| Content-Type | application/json |  |
-| Authorization | Bearer {token}. Required |  |
-| X-Application | Name of the tenant. Required |  |
-| X-Environment | Name of the environment. Required |  |
+| Content-Type | application/json | |
+| Authorization | Bearer {token}. Required | AAD bearer token for the configured Resource ID in your tenant |
+| X-Application | Name of the tenant. Required | [Read more](https://github.com/microsoft/FeatureFlightingManagement/wiki/Concepts:-Multi-Tenancy) |
+| X-Environment | Name of the environment. Required | [Read more](https://github.com/microsoft/FeatureFlightingManagement/wiki/Concepts:--Environment) |
 
 ### Request Body
+[Flag](https://github.com/microsoft/FeatureFlightingManagement/wiki/Resources#flag) resource
 ```
 {
     "name": "Name of the feature flag",
@@ -98,12 +99,13 @@ PUT api/v1/featureflags
 ### Headers
 | Header | Value | More Details |
 | :--- | :--- | ---: |
-| Content-Type | application/json |  |
-| Authorization | Bearer {token}. Required |  |
-| X-Application | Name of the tenant. Required |  |
-| X-Environment | Name of the environment. Required |  |
+| Content-Type | application/json | |
+| Authorization | Bearer {token}. Required | AAD bearer token for the configured Resource ID in your tenant |
+| X-Application | Name of the tenant. Required | [Read more](https://github.com/microsoft/FeatureFlightingManagement/wiki/Concepts:-Multi-Tenancy) |
+| X-Environment | Name of the environment. Required | [Read more](https://github.com/microsoft/FeatureFlightingManagement/wiki/Concepts:--Environment) |
 
 ### Request Body
+Updated [flag](https://github.com/microsoft/FeatureFlightingManagement/wiki/Resources#flag) resource
 ```
 {
     "name": "Name of the feature flag",
@@ -184,12 +186,12 @@ GET api/v1/featureflags/{feature-name}
 | Header | Value | More Details |
 | :--- | :--- | ---: |
 | Content-Type | application/json |  |
-| Authorization | Bearer {token}. Required |  |
-| X-Application | Name of the tenant. Required |  |
-| X-Environment | Name of the environment. Required |  |
+| Authorization | Bearer {token}. Required | AAD bearer token for the configured Resource ID in your tenant |
+| X-Application | Name of the tenant. Required | [Read more](https://github.com/microsoft/FeatureFlightingManagement/wiki/Concepts:-Multi-Tenancy) |
+| X-Environment | Name of the environment. Required | [Read more](https://github.com/microsoft/FeatureFlightingManagement/wiki/Concepts:--Environment) |
 
 ## HTTP Response
-Feature Flag
+[Flag](https://github.com/microsoft/FeatureFlightingManagement/wiki/Resources#flag) resource
 ```
 {
     "name": "Name of the feature flag",
@@ -264,12 +266,12 @@ GET api/v1/featureflags
 | Header | Value | More Details |
 | :--- | :--- | ---: |
 | Content-Type | application/json |  |
-| Authorization | Bearer {token}. Required |  |
-| X-Application | Name of the tenant. Required |  |
-| X-Environment | Name of the environment. Required |  |
+| Authorization | Bearer {token}. Required | AAD bearer token for the configured Resource ID in your tenant |
+| X-Application | Name of the tenant. Required | [Read more](https://github.com/microsoft/FeatureFlightingManagement/wiki/Concepts:-Multi-Tenancy) |
+| X-Environment | Name of the environment. Required | [Read more](https://github.com/microsoft/FeatureFlightingManagement/wiki/Concepts:--Environment) |
 
 ## HTTP Response
-List of Feature Flags
+[Flag](https://github.com/microsoft/FeatureFlightingManagement/wiki/Resources#flag) collection
 
 ### Status Codes
 | Header | Value |
@@ -332,8 +334,8 @@ GET api/v1/configuration/filters/operators/map
 | Header | Value | More Details |
 | :--- | :--- | ---: |
 | Content-Type | application/json |  |
-| Authorization | Bearer {token}. Required |  |
-| X-Application | Name of the tenant. Required |  |
+| Authorization | Bearer {token}. Required | AAD bearer token for the configured Resource ID in your tenant |
+| X-Application | Name of the tenant. Required | [Read more](https://github.com/microsoft/FeatureFlightingManagement/wiki/Concepts:-Multi-Tenancy) |
 
 ## HTTP Response
 Filters and the list of operators for each filter
