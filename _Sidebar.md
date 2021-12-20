@@ -20,6 +20,7 @@
     * [Graph Integration - Groups](https://github.com/microsoft/FeatureFlightingManagement/wiki/Concepts:-Graph-Integration)
     * [Rules Engine](https://github.com/microsoft/FeatureFlightingManagement/wiki/Concepts:-Rules-Engine-Filter)
     * [Environments](https://github.com/microsoft/FeatureFlightingManagement/wiki/Concepts:--Environment)
+    * [Multi Tenancy](https://github.com/microsoft/FeatureFlightingManagement/wiki/Concepts:-Multi-Tenancy)
 * [Setup](https://github.com/microsoft/FeatureFlightingManagement/wiki/Setup)
    * [Infrastructure Setup](https://github.com/microsoft/FeatureFlightingManagement/wiki/Setup#infrastructure-setup)
    * [Configuration](https://github.com/microsoft/FeatureFlightingManagement/wiki/Setup:-Configurations)
