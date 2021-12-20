@@ -40,6 +40,13 @@ For each tenant a new configuration Section must be added containing specific co
 ```
 See [multi-tenancy for more details](https://github.com/microsoft/FeatureFlightingManagement/wiki/Concepts:-Multi-Tenancy).
 
+### Boarding Rules Engine
+See the [Rules Engine filter documentation for more details](https://github.com/microsoft/FeatureFlightingManagement/wiki/Concepts:-Rules-Engine-Filter#enabling-rules-engine-filter) about the required information from downstream tenants.
+
+To enable Rules Engine filter, add the `BusinessRuleEngine` section for the required tenant.
+
+As an Admin team after receiving the Storage Connection String, you will need to add the connection string in your Azure Key Vault. The Secret Key has to be added in `BusinessRuleEngine:Storage:StorageConnectionStringKey`.
+
 ## Default Configuration
 In most of the scenarios, most of the tenants will have the same configuration. To reduce adding the same type of configuration multiple times you can add a `Default` tenant. All the configurations from `Default` tenant will be applied to the other tenants, unless overridden.
 
