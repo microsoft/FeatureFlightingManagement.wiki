@@ -40,5 +40,6 @@
         * [Tenant Configuration](https://github.com/microsoft/FeatureFlightingManagement/wiki/Setup:-Tenant-Configuration)
    * [Pipelines](https://github.com/microsoft/FeatureFlightingManagement/wiki/Setup:-Pipelines)
 * [Common Scenarios](https://github.com/microsoft/FeatureFlightingManagement/wiki/Feature-Toggle-Settings-Scenarios)
+* [Microsoft Internal Usage](https://github.com/microsoft/FeatureFlightingManagement/wiki/Microsoft-Internal)
 * [Control Rollout 🔗](https://www.devcompost.com/post/control-rollout-1)
 * [Best Practices 🔗](https://www.devcompost.com/post/control-rollout-2)
