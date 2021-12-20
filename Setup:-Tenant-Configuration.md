@@ -38,7 +38,8 @@ For each tenant a new configuration Section must be added containing specific co
     }
 }
 ```
-See [multi-tenancy for more details](https://github.com/microsoft/FeatureFlightingManagement/wiki/Concepts:-Multi-Tenancy).
+See [multi-tenancy for more details](https://github.com/microsoft/FeatureFlightingManagement/wiki/Concepts:-Multi-Tenancy).<br/>
+See [cache types](https://github.com/microsoft/FeatureFlightingManagement/wiki/Concepts:-Caching#cache-types) to understand more about the Caching configuration.
 
 ### Boarding Rules Engine
 See the [Rules Engine filter documentation for more details](https://github.com/microsoft/FeatureFlightingManagement/wiki/Concepts:-Rules-Engine-Filter#enabling-rules-engine-filter) about the required information from downstream tenants.
