@@ -38,3 +38,76 @@ For each tenant a new configuration Section must be added containing specific co
     }
 }
 ```
+See [multi-tenancy for more details](https://github.com/microsoft/FeatureFlightingManagement/wiki/Concepts:-Multi-Tenancy).
+
+## Default Configuration
+In most of the scenarios, most of the tenants will have the same configuration. To reduce adding the same type of configuration multiple times you can add a `Default` tenant. All the configurations from `Default` tenant will be applied to the other tenants, unless overridden.
+
+See this example for more details:
+```
+{
+    "Tenants": {
+        "Default": {
+            "Authorization": {
+                "Administrators": "DUMMY_VALUES",
+                "SenderAppName": "Experimentation:Flighting:API",
+                "Type": "Configuration"
+            },
+            "Cache": {
+                "FeatureFlagNames": "InMemory",
+                "FeatureFlags": "NoCache",
+                "Graph": "InMemory",
+                "OperatorMapping": "InMemory",
+                "RulesEngine": "InMemory",
+                "Type": "URP",
+                "URP": {
+                    "App": "FXP-Flighting",
+                    "Cluster": "PS-PreProd-01",
+                    "Location": "eastus",
+                    "SecretKey": "URP-Secret"
+                }
+            },
+            "Evaluation": {
+                "AddDisabledContext": "false",
+                "AddEnabledContext": "false",
+                "IgnoreException": "false"
+            }
+        },
+        "FINANCE": {
+            "BusinessRuleEngine": {
+                "CacheDuration": "240",
+                "Enabled": "true",
+                "Storage": {
+                    "ContainerName": "flighting-rule-engines",
+                    "StorageConnectionStringKey": "Finance-Storage-ConnectionString"
+                }
+            },
+            "Evaluation": {
+                "AddDisabledContext": "true",
+                "AddEnabledContext": "true",
+                "IgnoreException": "true"
+            },
+            "Name": "FINANCE",
+            "ShortName": "Fin"
+        },
+        "HUMAN_RESOURCE": {
+            "BusinessRuleEngine": {
+                "CacheDuration": "240",
+                "Enabled": "true",
+                "Storage": {
+                    "ContainerName": "feature-flag-rules",
+                    "StorageConnectionStringKey": "HR-Storage-ConnectionString"
+                }
+            },
+            "Name": "Human Resource Team",
+            "ShortName": "HR"
+        },
+        "SUPPLY_CHAIN": {
+            "Name": "SUPPLY CHAIN",
+            "ShortName": "SCT"
+        }
+    }
+}
+```
+
+In this example there are 3 tenants in the Feature Flighting System - Finance, Human Resource and Supply Chain. The Finance and HR team has Business Rules Engine configured in separate Storage Accounts. The `Evaluation` configuration is overridden by the Finance team, but shared by the other 2 teams. The Supply Chain team doesn't have Rules Engine configured. Caching and Authorization Configuration are same for all 3 tenants.
