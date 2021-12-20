@@ -11,7 +11,7 @@ POST api/v1/featureflags
 
 ### Headers
 | Header | Value | More Details |
-| :--- | :--- | ---: |
+| :--- | :--- | :--- |
 | Content-Type | application/json | |
 | Authorization | Bearer {token}. Required | AAD bearer token for the configured Resource ID in your tenant |
 | X-Application | Name of the tenant. Required | [Read more](https://github.com/microsoft/FeatureFlightingManagement/wiki/Concepts:-Multi-Tenancy) |
@@ -98,7 +98,7 @@ PUT api/v1/featureflags
 
 ### Headers
 | Header | Value | More Details |
-| :--- | :--- | ---: |
+| :--- | :--- | :--- |
 | Content-Type | application/json | |
 | Authorization | Bearer {token}. Required | AAD bearer token for the configured Resource ID in your tenant |
 | X-Application | Name of the tenant. Required | [Read more](https://github.com/microsoft/FeatureFlightingManagement/wiki/Concepts:-Multi-Tenancy) |
@@ -184,7 +184,7 @@ GET api/v1/featureflags/{feature-name}
 
 ### Headers
 | Header | Value | More Details |
-| :--- | :--- | ---: |
+| :--- | :--- | :--- |
 | Content-Type | application/json |  |
 | Authorization | Bearer {token}. Required | AAD bearer token for the configured Resource ID in your tenant |
 | X-Application | Name of the tenant. Required | [Read more](https://github.com/microsoft/FeatureFlightingManagement/wiki/Concepts:-Multi-Tenancy) |
@@ -264,7 +264,7 @@ GET api/v1/featureflags
 
 ### Headers
 | Header | Value | More Details |
-| :--- | :--- | ---: |
+| :--- | :--- | :--- |
 | Content-Type | application/json |  |
 | Authorization | Bearer {token}. Required | AAD bearer token for the configured Resource ID in your tenant |
 | X-Application | Name of the tenant. Required | [Read more](https://github.com/microsoft/FeatureFlightingManagement/wiki/Concepts:-Multi-Tenancy) |
@@ -288,10 +288,10 @@ GET api/v1/configuration/filters
 
 ### Headers
 | Header | Value | More Details |
-| :--- | :--- | ---: |
+| :--- | :--- | :--- |
 | Content-Type | application/json |  |
-| Authorization | Bearer {token}. Required |  |
-| X-Application | Name of the tenant. Required |  |
+| Authorization | Bearer {token}. Required | AAD bearer token for the configured Resource ID in your tenant |
+| X-Application | Name of the tenant. Required | [Read more](https://github.com/microsoft/FeatureFlightingManagement/wiki/Concepts:-Multi-Tenancy) |
 
 ## HTTP Response
 List of filter names
@@ -332,7 +332,7 @@ GET api/v1/configuration/filters/operators/map
 
 ### Headers
 | Header | Value | More Details |
-| :--- | :--- | ---: |
+| :--- | :--- | :--- |
 | Content-Type | application/json |  |
 | Authorization | Bearer {token}. Required | AAD bearer token for the configured Resource ID in your tenant |
 | X-Application | Name of the tenant. Required | [Read more](https://github.com/microsoft/FeatureFlightingManagement/wiki/Concepts:-Multi-Tenancy) |
