@@ -15,6 +15,9 @@ The feature flighting system would take care of creating and maintaining the Fla
 ## Admin Team
 If there is no need for multi-tenancy and you want to use the Feature Flighting System for a single application, then you will need to board only a single tenant. However, if you want to multiple applications or downstream tenants to use the same service then a separate Admin team is needed for maintaining the deployed artifacts. The admin team will also have the added responsibility to board any downstream partners.
 
+## Tenant Name
+For a single instance tenant name must be unique. There are 2 tenant names allowed - Full Name and Short Name. The short name is user-friendly version of the full tenant name. Either of these values can be passed in the `x-application` header. We suggest passing the Full Name.
+
 ## Tenant Configuration
 For each tenant the following configurations are required
 | Name | Type | Description | Config Path |
