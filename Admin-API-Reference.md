@@ -176,6 +176,42 @@ Body
 #### Response
 `200`
 
+# Delete Flag
+Deletes an existing feature flag/toggle
+
+## HTTP Request
+DELETE api/v1/featureflags/{feature-flag-name}
+
+### Headers
+| Header | Value | More Details |
+| :--- | :--- | :--- |
+| Content-Type | application/json | |
+| Authorization | Bearer {token}. Required | AAD bearer token for the configured Resource ID in your tenant |
+| X-Application | Name of the tenant. Required | [Read more](https://github.com/microsoft/FeatureFlightingManagement/wiki/Concepts:-Multi-Tenancy) |
+| X-Environment | Name of the environment. Required | [Read more](https://github.com/microsoft/FeatureFlightingManagement/wiki/Concepts:--Environment) |
+
+
+## HTTP Response
+204 Status Code
+
+### Status Codes
+| Header | Value |
+| :--- | :--- |
+| 204 | Success |
+| 400 | Error in user input. Verify all the required headers and body |
+| 401 | Unauthorized (Issue with the bearer token) |
+| 500 | Unhandled failure |
+
+### Sample
+DELETE api/v1/featureflags/demo-feature-toggle
+
+Headers:
+- x-application: Demo_Tenant
+- x-environment: Dev
+
+#### Response
+`204`
+
 # Get Feature Flag
 Gets a feature flag by name
 
