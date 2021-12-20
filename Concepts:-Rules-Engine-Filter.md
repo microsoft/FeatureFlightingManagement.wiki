@@ -28,3 +28,13 @@ Check [this scenario](https://github.com/microsoft/FeatureFlightingManagement/wi
 By default, all the Rules in a Workflow are joined using `AND` operators. Hence, for a feature flag to be `true` all the rules must evaluate to `true`. To create more complex relations, you can either create a single rule with the complex lamda expression, or leverage [LocalParams](https://github.com/microsoft/RulesEngine/wiki/Getting-Started#localparams). Using LocalParams you can assign a conditional expression to a variable and then join these parameters.
 
 Check [this scenario](https://github.com/microsoft/FeatureFlightingManagement/wiki/Feature-Toggle-Settings-Scenarios#scenario-11---feature-flag-with-complex-rule-engine-with-multiple-local-params) to understand how to utilize LocalParams.
+
+## Enabling Rules Engine Filter
+Rules engine filter is a tenant specific feature and is enabled based on tenant requirements. The following steps are required
+1. Create an Azure Storage account (you can re-use existing accounts).
+2. Create a Container to keep your JSON rules (we suggest creating a new container instead of re-using an existing container).
+   Contact the Admin team (refers to the team maintaining the Deployed artifacts of the service) and send the following info
+
+    * Storage Account Connection String (with reading permissions on the container) - We suggest not providing a SAS key since the connection string will have to be updated when the SAS key expires.
+    * Name of the container
+    * Cache duration - To improve performance, the JSON rule engine file is cached in memory. We suggest keeping a small duration in a Pre-Production environment for faster testing. We are working to make the cache invalidation process real-time. For emergency cache refresh in Production, you will need to get the instance restarted.
