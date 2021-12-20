@@ -8,11 +8,11 @@ GET api/v1/featureflags/Evaluate?featureNames={comma-separated list of feature n
 
 ### Headers
 | Header | Value | More Details |
-| :--- | :--- | ---: |
-| Authorization | Bearer {token}. Required |  |
-| X-Application | Name of the tenant. Required |  |
-| X-Environment | Name of the environment. Required |  |
-| X-FlightContext | Context information for evaluating the feature flag. Required |  |
+| :--- | :--- | :--- |
+| Authorization | Bearer {token}. Required | AAD bearer token for the configured Resource ID in your tenant |
+| X-Application | Name of the tenant. Required | [Read more](https://github.com/microsoft/FeatureFlightingManagement/wiki/Concepts:-Multi-Tenancy) |
+| X-Environment | Name of the environment. Required | [Read more](https://github.com/microsoft/FeatureFlightingManagement/wiki/Concepts:--Environment) |
+| X-FlightContext | Context information for evaluating the feature flag. Required | [Read more](https://github.com/microsoft/FeatureFlightingManagement/wiki/Concepts:--Flight-Context) |
 
 ## HTTP Response
 Key-Value pair of the feature flag names and the evaluation result
@@ -50,11 +50,11 @@ GET api/v1/featureflags/Evaluate
 
 ### Headers
 | Header | Value | More Details |
-| :--- | :--- | ---: |
-| Authorization | Bearer {token}. Required |  |
-| X-Application | Name of the tenant. Required |  |
-| X-Environment | Name of the environment. Required |  |
-| X-FlightContext | Context information for evaluating the feature flag. Required |  |
+| :--- | :--- | :--- |
+| Authorization | Bearer {token}. Required | AAD bearer token for the configured Resource ID in your tenant |
+| X-Application | Name of the tenant. Required | [Read more](https://github.com/microsoft/FeatureFlightingManagement/wiki/Concepts:-Multi-Tenancy) |
+| X-Environment | Name of the environment. Required | [Read more](https://github.com/microsoft/FeatureFlightingManagement/wiki/Concepts:--Environment) |
+| X-FlightContext | Context information for evaluating the feature flag. Required | [Read more](https://github.com/microsoft/FeatureFlightingManagement/wiki/Concepts:--Flight-Context) |
 
 ## HTTP Response
 Key-Value pair of the feature flag names and the evaluation result
