@@ -25,6 +25,7 @@ POST api/v1/featureflags
     "description": "Some description about the feature flag",
     "enabled": true | false,
     "environment": "Environment Name",
+    "incrementalRingsEnabled": true | false (To keep all rings 1-n enabled when ring-n is enabled),
     "conditions": {
         "client_filters": [
             {
@@ -112,6 +113,7 @@ Updated [flag](https://github.com/microsoft/FeatureFlightingManagement/wiki/Reso
     "description": "Some description about the feature flag",
     "enabled": true | false,
     "environment": "Environment Name",
+    "incrementalRingsEnabled": true | false (To keep all rings 1-n enabled when ring-n is enabled),
     "conditions": {
         "client_filters": [
             {
